@@ -2,7 +2,7 @@
 	"name": "gitlens",
 	"displayName": "GitLens — Git supercharged (Private & AI Unlocked)",
 	"description": "%gitlens.description%",
-	"version": "19.8.2",
+	"version": "19.8.3",
 	"engines": {
 		"node": ">= 24",
 		"pnpm": ">= 11.0.0",

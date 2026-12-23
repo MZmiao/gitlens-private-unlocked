@@ -1,12 +1,12 @@
-# GitLens Private & AI Unlocked (19.8.2)
+# GitLens Private & AI Unlocked (19.8.3)
 
-基于 GitLens 19.8.0/19.8.1 安装包修改并重新打包的版本（19.8.2），解锁私有仓库功能，并开放 **AI BYOK（自带 Base URL / API Key / 自定义模型）**。
+基于 GitLens 19.8.0/19.8.1 安装包修改并重新打包的版本（19.8.3），解锁私有仓库功能，并开放 **AI BYOK（自带 Base URL / API Key / 自定义模型）**。
 
 ## 内容
 
 | 路径 | 说明 |
 | --- | --- |
-| `gitlens-private-ai-unlocked-19.8.2.vsix` | 可直接安装的 VSIX |
+| `gitlens-private-ai-unlocked-19.8.3.vsix` | 可直接安装的 VSIX |
 | `extension/` | 已打补丁的完整扩展目录 |
 | `extension/dist/gitlens.js` | 桌面端主 bundle：授权、AI 账号/Pro 门槛、Provider 配置注入 |
 | `extension/dist/ai.js` | 桌面端 AI Provider chunk：自定义模型列表 + API Key 校验放宽 |
@@ -46,13 +46,13 @@ generate-searchQuery / conflict-resolution
 - 全部 bundle `node --check` 通过
 - VS Code 1.151.1 CLI 安装测试通过
 - `OpenAICompatibleProvider.getModels()` 抽取单测通过（字符串模型、对象模型、去重）
-- VSIX SHA-256：`0e81196b6f1734f34148d0742e3ee547611cd1833521101c892243d42d24b9c3`
+- VSIX SHA-256：`2aa8794051cc7ff07a8a99547f546e1b38db8c3af19abc4041892bb71b78caae`
 
 ## 安装
 
 ```bash
 "/Applications/Visual Studio Code.app/Contents/Resources/app/bin/code" \
-  --install-extension gitlens-private-ai-unlocked-19.8.2.vsix --force
+  --install-extension gitlens-private-ai-unlocked-19.8.3.vsix --force
 ```
 
 扩展 ID 仍为 `eamodio.gitlens`，会覆盖官方 GitLens。防自动更新：
@@ -79,6 +79,12 @@ generate-searchQuery / conflict-resolution
 3. 在私有仓库测试：`GitLens: Explain Working Changes`、`GitLens: Generate Commit Message`、AI Review 等。
 
 > 若使用 OpenAI 官方地址转发，也可以设置 `gitlens.ai.model: "openai:<model>"` + `gitlens.ai.openai.url`；Azure/Ollama 同理。
+
+
+### 4. 本地网关免 Key（Magpie）
+- `OpenAICompatibleProvider` 增加 `getApiKey()` 覆盖：当 `gitlens.ai.openaicompatible.url` 指向 `http://127.0.0.1:<port>/...`、`http://localhost:<port>/...` 或 `[::1]` 时直接返回 `"magpie"`，不发账号提示也不要求输入 Key（Magpie 本地网关 `http://127.0.0.1:3425/v1/chat/completions` 接受 `Bearer magpie`）。
+- 已在 `settings.json` 中预置 Magpie 的 9 个模型：`tokenhub/claude-haiku-5-5`、`claude-opus-5-5`、`claude-sonnet-5-5`、`deepseek-flash`、`deepseek-v4.1-flash`、`gemini-4-neon`、`gpt-6.1-terra`、`gpt-6.2-sol`、`gpt-6.3-astra`。
+- `gitlens.ai.model` 默认 `openaicompatible:tokenhub/deepseek-v4.1-flash`，`gitlens.ai.openaicompatible.url` 默认 `http://127.0.0.1:3425/v1/chat/completions`。
 
 ## 使用范围
 
