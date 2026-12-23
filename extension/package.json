@@ -1,8 +1,8 @@
 {
 	"name": "gitlens",
-	"displayName": "GitLens — Git supercharged (Private Unlocked)",
+	"displayName": "GitLens — Git supercharged (Private & AI Unlocked)",
 	"description": "%gitlens.description%",
-	"version": "19.8.1",
+	"version": "19.8.2",
 	"engines": {
 		"node": ">= 24",
 		"pnpm": ">= 11.0.0",
@@ -5043,6 +5043,40 @@
 						"tags": [
 							"preview"
 						]
+					},
+					"gitlens.ai.openaicompatible.models": {
+						"type": "array",
+						"default": [],
+						"scope": "window",
+						"order": 34,
+						"markdownDescription": "Additional model IDs exposed by your OpenAI-Compatible endpoint. Each item is either a model id string or an object `{ \"id\": \"...\", \"name\": \"...\", \"maxInput\": 128000, \"maxOutput\": 16384 }`. These are appended to the built-in model list for `openaicompatible`.",
+						"items": {
+							"anyOf": [
+								{
+									"type": "string"
+								},
+								{
+									"type": "object",
+									"required": [
+										"id"
+									],
+									"properties": {
+										"id": {
+											"type": "string"
+										},
+										"name": {
+											"type": "string"
+										},
+										"maxInput": {
+											"type": "number"
+										},
+										"maxOutput": {
+											"type": "number"
+										}
+									}
+								}
+							]
+						}
 					}
 				}
 			},
@@ -31799,8 +31833,8 @@
 	},
 	"l10n": "./l10n",
 	"__metadata": {
-		"installedTimestamp": 1797390659970,
+		"installedTimestamp": 1798023236313,
 		"targetPlatform": "undefined",
-		"size": 22421477
+		"size": 22421817
 	}
 }
